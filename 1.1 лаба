@@ -1,0 +1,74 @@
+#include <stdio.h>  
+#include <stdlib.h>
+
+#define Name "Maria"          // Ім'я студента
+#define LastName "Pohrebna"   // Прізвище студента
+#define GroupName "RS-51"     // Назва групи
+#define Faculty "RTF"         // Назва факультету
+#define University "KPI"      // Назва університету
+
+int main()  
+{
+    unsigned int semestr;     // Змінна для збереження номера семестру
+    float admissionScore;     // Змінна для збереження вступного балу
+    int grade1;               // Оцінка №1
+    int grade2;               // Оцінка №2
+    int grade3;               // Оцінка №3
+    int grade4;               // Оцінка №4
+    int grade5;               // Оцінка №5
+    double averageGrade;      // Середній бал 
+    unsigned int age;         // Вік студента (невід’ємне ціле число)
+
+    // Друкуємо ім’я та прізвище і повідомлення
+    printf("%s %s Enter following data.\n", Name, LastName);
+
+    // Зчитуємо номер семестру
+    printf("Enter semestr:");
+    scanf("%u", &semestr);
+
+    // Зчитуємо вступний бал
+    printf("Enter your admission score: ");
+    scanf("%f", &admissionScore);
+
+    // Зчитуємо 5 оцінок по черзі
+    printf("Enter grade #1: ");
+    scanf("%d", &grade1);
+
+    printf("Enter grade #2: ");
+    scanf("%d", &grade2);
+
+    printf("Enter grade #3: ");
+    scanf("%d", &grade3);
+
+    printf("Enter grade #4: ");
+    scanf("%d", &grade4);
+
+    printf("Enter grade #5: ");
+    scanf("%d", &grade5);
+
+    // Зчитуємо вік студента
+    printf("Enter your age: ");
+    scanf("%u", &age);
+
+    // Обчислюємо середній бал
+    averageGrade = (double)(grade1 + grade2 + grade3 + grade4 + grade5) / 5;
+
+    system("cls");
+
+    // Виводимо оформлену інформацію про студента
+    printf("\n***************");   
+    printf("\n===============");   
+    printf("\n%s", University);    // університет
+    printf("\n%s", Faculty);       // факультет
+    printf("\n%s", GroupName);     // група
+    printf("\n---------------------------");
+    printf("\nstudent: %s %s", Name, LastName);   // ім’я та прізвище студента
+    printf("\nage: %u", age);                     // вік
+    printf("\nsemestr: %u", semestr);             // семестр
+    printf("\n---------------------------");
+    printf("\nadmission score; %.1f", admissionScore);   // вступний бал (з 1 знаком після крапки)
+    printf("\naverage grade =%.2lf", averageGrade);      // середній бал (з 2 знаками після крапки)
+    printf("\n");
+
+    return 0;
+}
